@@ -28,7 +28,7 @@ const material = new THREE.ShaderMaterial({
     }
     void main() {  // was: mainImage(out vec4 fragColor, in vec2 fragCoord)
       vec2 uv = (gl_FragCoord.xy * 2.0 - u_resolution) / u_resolution.y;
-               // ^ was fragCoord           ^ was iResolution.xy
+      
       vec2 uv0 = uv;
       vec3 finalColour = vec3(0.0);
       for (float i = 0.0; i < 1.5; i++) {
@@ -37,9 +37,9 @@ const material = new THREE.ShaderMaterial({
         uv -= 0.5;
         float d = length(uv);
         vec3 col = palette(length(uv0) + i * 2.0 - u_time * 0.5);
-                                                       // ^ was iTime
+        
         d -= sin(d * 20.0 + u_time) / 2.0;
-                            // ^ was iTime
+        
         d  = abs(d);
         d  = pow(0.1 / d, 1.8);
         finalColour += col *= d;
